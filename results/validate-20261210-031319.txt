@@ -1,0 +1,37 @@
+MCPU Lab validation report
+started 2026-12-10 03:13:19 UTC
+config: 100 soak frames at 1.0 %, heavy 50 %
+result: PASS
+
+[PASS] Card, driver and DMA fence
+       driver ring 4096 KiB at bus 0x800000, armed true; card fence base 0x800000 size 2^22; byte-swapped PCIe image (handled)
+[PASS] DDR3 ready
+       SCN2 status 0x1e
+[PASS] Card writes into its DDR3 (no DMA)
+       1 line write(s), expected 1; took 0.5 us on the card
+[PASS] Small updates arrive (1 / 10 / 100 lines)
+       1 written -> 1 sent (80 B); 10 written -> 10 sent (728 B); 100 written -> 100 sent (7208 B); 
+[PASS] Catches every change
+       161753 of 161753 changed lines reached the PC
+[PASS] Sends only changes
+       162529 lines written by the card, 161753 really changed, 161753 sent (0 extra = rewritten with equal data); 11.47 MB sent for 10.35 MB of changes (1.11x)
+[PASS] Long run stays exact
+       100 frames at 1.0 % (16172370 changed lines) in 20.3 s, then full 1 GB comparison: identical
+[INFO] Where the time goes
+       per frame (median of 100): total 202.7 ms (p99 202.8, max 202.8)
+       - card writes the changes into DDR3: 75.95 ms on the card clock (host sees it done after 75.97 ms)
+       - sync: first changed data reaches the PC after 0.026 ms; all data in after 126.6 ms
+       - card-side sync time 126.6 ms (includes waiting for the PC to free ring space)
+       - PC-side extra after the card finished: 0.01 ms
+[PASS] Heavy load stays exact
+       50 % changed: 6400089 lines, 414 MB through a 4096 KiB ring (99 wraps) in 2.92 s; full comparison: identical
+[PASS] Checker catches a corrupted byte
+       flipped one byte in line 5884043: checker reports 1 line(s) at Some(5884043)
+[PASS] Checker catches a missed update, sync recovers
+       unsynced frame: checker sees 161666 lines behind; after one sync: 0 differ
+[PASS] DMA safety fence never tripped
+       refused bursts 0 -> 0, watchdog 0 -> 0, ring violations 0 -> 0, bridge dead 0
+[PASS] No card anomalies
+       anomaly counter 0 -> 0
+[PASS] Windows system log clean
+       0 card-related error/warning event(s) since the run started
